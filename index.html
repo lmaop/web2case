@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const reason = document.getElementById("reason");
+        const secondDropdown = document.getElementById("secondDropdown");
+        const seconddropp = document.getElementById("seconddrop");
+        const customerinformation = document.getElementById("customerInfo");
+        const defaultvalue = document.getElementById("default");
+
+        reason.addEventListener("change", function () {
+          const selectedCategory = this.value;
+          
+          if (selectedCategory) {
+            console.log(selectedCategory);
+            seconddropp.style.visibility = 'visible';
+          }
+        });
+
+
+        secondDropdown.addEventListener("change", function () {
+          const selectedCategory = this.value;
+          
+          if (selectedCategory) {
+            customerinformation.style.visibility = 'visible';
+          }
+        });
+      });
+    </script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <h1>contact us page</h1>
+    <div class="contactusForm">
+      <form
+        action="https://unilever--cgstaging.sandbox.my.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8&orgId=00D1w0000008aWQ"
+        method="POST"
+      >
+        <input type="hidden" name="orgid" value="00D1w0000008aWQ" />
+        <input
+          type="hidden"
+          name="retURL"
+          value="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.pinterest.com%2Fpin%2Fthumbs-up-sticker--56013589115060849%2F&psig=AOvVaw0e4l0d3JfG_7-WX_7WZdr8&ust=1763105909122000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCOjj_bzP7pADFQAAAAAdAAAAABAE"
+        />
+
+        <!--  ----------------------------------------------------------------------  -->
+        <!--  NOTE: These fields are optional debugging elements. Please uncomment    -->
+        <!--  these lines if you wish to test in debug mode.                          -->
+        <!-- <input type="hidden" name="debug" value=1>                              -->
+        <!-- <input type="hidden" name="debugEmail" value="j.david.pathripala@accenture.com">-->
+        <div id="reasondropdown">
+          <label for="reason">Please tell us the reason for your enquiry: </label><br/>
+          <select id="reason">
+            <option value="default" disabled selected >Choose an option</option>
+            <option value="question" id="question" >I have a question</option>
+            <option value="concern" id="concern">I have a concern</option>
+          </select>
+        </div>
+
+        <br />
+
+        <div id="seconddrop">
+          <label for="secondDropdown">Please give us some more details:</label><br/>
+          <select id="secondDropdown">
+            <option value="default" disabled selected>Choose an option</option>
+            <option value="product">It is about a product</option>
+            <option value="business">It is about The Magnum Icecream business or a brand</option>
+          </select>
+        </div>
+        <!--  ----------------------------------------------------------------------  -->
+        <br />
+        <div id="customerInfo">
+          <h5>Your Details</h5>
+          <label for="name">Name</label
+          ><br/><input
+            id="name"
+            maxlength="80"
+            name="name"
+            size="20"
+            type="text"
+          /><br />
+
+          <label for="email">Email*</label
+          ><br/><input
+            id="email"
+            maxlength="80"
+            name="email"
+            size="20"
+            type="text"
+          /><br />
+
+          <label for="phone">Phone</label
+          ><br/><input
+            id="phone"
+            maxlength="40"
+            name="phone"
+            size="20"
+            type="text"
+          /><br />
+
+          <label for="subject">Subject</label
+          ><br/><input
+            id="subject"
+            maxlength="80"
+            name="subject"
+            size="20"
+            type="text"
+          /><br />
+
+          <label for="description">Description</label
+          ><br/><textarea name="description"></textarea><br />
+
+          <input
+            id="00NE0000005TJue"
+            name="00NE0000005TJue"
+            type="hidden"
+            value="Magnum"
+          />
+          <input
+            id="00NE0000006IedH"
+            name="00NE0000006IedH"
+            type="hidden"
+            value="United States"
+          />
+
+          <input type="submit" name="submit" />
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
